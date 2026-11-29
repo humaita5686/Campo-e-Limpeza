@@ -181,17 +181,17 @@
     }
     
     .card-blue .list-row {
-      grid-template-columns: 125px 1fr;
+      grid-template-columns: 125px 1fr; /* Largura ideal calibrada para não quebrar Setembro* */
     }
     .card-red .list-row {
-      grid-template-columns: 125px 1fr; /* Largura ideal para a data sem espremer o nome */
+      grid-template-columns: 125px 1fr; /* Largura ideal calibrada para as datas da limpeza */
     }
 
     .date-cell {
       font-weight: 700;
       white-space: nowrap;
-      text-align: right;   /* Adicione esta linha */
-  padding-right: 0;
+      text-align: right;
+      padding-right: 0;
     }
     .name-cell {
       font-weight: 500;
@@ -219,7 +219,7 @@
 
     .no-print { display: flex; }
 
-    /* --- 🖥️ PROPORÇÃO SUAVIZADA PARA TELAS GRANDES (DESKTOP) --- */
+    /* --- 🖥️ PROPORÇÃO SIMÉTRICA PARA TELAS GRANDES (DESKTOP) --- */
     @media (min-width: 850px) {
       body { padding: 20px 0; }
       .print-toolbar { max-width: 210mm; }
@@ -237,15 +237,15 @@
       .grid-header { font-size: 15px; }
       .grid-cell { font-size: 16px; }
       
-      /* Proporções equilibradas (Mudança suave de apenas 4%) */
+      /* Divisão Perfeita de 50% / 50% devido à mesma quantidade de linhas */
       .bottom-layout { flex-direction: row; flex-grow: 1; }
-      .col-dirigentes { flex: 50; } /* Card Azul */
-      .col-limpeza { flex: 50; }    /* Card Rosa */
+      .col-dirigentes { flex: 50; } 
+      .col-limpeza { flex: 50; }    
       
       .card-blue, .card-red { height: 100%; }
     }
 
-    /* --- 🖨️ PROPORÇÃO SUAVIZADA PARA IMPRESSÃO / PDF --- */
+    /* --- 🖨️ PROPORÇÃO SIMÉTRICA PARA IMPRESSÃO / PDF --- */
     @media print {
       body { background-color: transparent; padding: 0; }
       .no-print { display: none !important; }
@@ -265,7 +265,6 @@
       .grid-header { font-size: 15px !important; }
       .grid-cell { font-size: 16px !important; }
       
-      /* Mantém os 46% / 54% cravados na impressão */
       .bottom-layout { flex-direction: row !important; gap: 20px !important; }
       .col-dirigentes { flex: 50 !important; }
       .col-limpeza { flex: 50 !important; }
@@ -345,73 +344,72 @@
     <!-- Divisão das duas colunas de baixo -->
     <div class="bottom-layout">
       
-      <!-- Coluna da Esquerda (Azul) -->
+      <!-- Coluna da Esquerda (Azul - Dirigentes) -->
       <div class="column-half col-dirigentes">
         <div class="card card-blue">
           <div class="card-title" contenteditable="true">Dirigentes de Campo</div>
           
           <div class="list-container">
-            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true">23 de Maio</div><div class="name-cell" contenteditable="true">Bruno Arita</div></div>
-            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true">24 de Maio</div><div class="name-cell" contenteditable="true">Daniel Faria</div></div>
-            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true">30 de Maio*</div><div class="name-cell" contenteditable="true">Fernando Arrais</div></div>
-            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true">31 de Maio</div><div class="name-cell" contenteditable="true">Renato Figueiredo</div></div>
+            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true">Data</div><div class="name-cell" contenteditable="true">Nome</div></div>
+            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true">Data</div><div class="name-cell" contenteditable="true">Nome</div></div>
+            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true">Data</div><div class="name-cell" contenteditable="true">Nome</div></div>
+            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true">Data</div><div class="name-cell" contenteditable="true">Nome</div></div>
             
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">06 de Junho</div><div class="name-cell" contenteditable="true">Vitor Pagiato</div></div>
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">07 de Junho</div><div class="name-cell" contenteditable="true">Vladimir Silva</div></div>
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">13 de Junho*</div><div class="name-cell" contenteditable="true">Ailton Sampaio</div></div>
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">14 de Junho</div><div class="name-cell" contenteditable="true">Ricardo Ribeiro</div></div>
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">20 de Junho</div><div class="name-cell" contenteditable="true">Jonathan Perez</div></div>
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">21 de Junho</div><div class="name-cell" contenteditable="true">Eduardo Iamarino</div></div>
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">27 de Junho*</div><div class="name-cell" contenteditable="true">Renan Moreira</div></div>
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">28 de Junho</div><div class="name-cell" contenteditable="true">Renato Figueiredo</div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">Data</div><div class="name-cell" contenteditable="true">Nome</div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">Data</div><div class="name-cell" contenteditable="true">Nome</div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">Data</div><div class="name-cell" contenteditable="true">Nome</div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">Data</div><div class="name-cell" contenteditable="true">Nome</div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true"></div><div class="name-cell" contenteditable="true"></div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true"></div><div class="name-cell" contenteditable="true"></div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true"></div><div class="name-cell" contenteditable="true"></div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true"></div><div class="name-cell" contenteditable="true"></div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true"></div><div class="name-cell" contenteditable="true"></div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true"></div><div class="name-cell" contenteditable="true"></div></div>
             
-            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true">04 de Julho</div><div class="name-cell" contenteditable="true">Bruno Arita</div></div>
-            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true">05 de Julho</div><div class="name-cell" contenteditable="true">Daniel Faria</div></div>
-            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true">11 de Julho*</div><div class="name-cell" contenteditable="true">Vitor Pagiato</div></div>
-            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true">12 de Julho</div><div class="name-cell" contenteditable="true">Vladimir Silva</div></div>
-            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true">18 de Julho</div><div class="name-cell" contenteditable="true">Fernando Arrais</div></div>
-            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true">19 de Julho</div><div class="name-cell" contenteditable="true">Ricardo Ribeiro</div></div>
-            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true">25 de Julho*</div><div class="name-cell" contenteditable="true">Jonathan Perez</div></div>
-            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true">26 de Julho</div><div class="name-cell" contenteditable="true">Eduardo Iamarino</div></div>
-            
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">01 de Agosto</div><div class="name-cell" contenteditable="true">Ailton Sampaio</div></div>
+            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true"></div><div class="name-cell" contenteditable="true"></div></div>
+            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true"></div><div class="name-cell" contenteditable="true"></div></div>
+            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true"></div><div class="name-cell" contenteditable="true"></div></div>
+            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true"></div><div class="name-cell" contenteditable="true"></div></div>
+            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true"></div><div class="name-cell" contenteditable="true"></div></div>
+            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true"></div><div class="name-cell" contenteditable="true"></div></div>
+            <div class="list-row"><div class="date-cell txt-blue" contenteditable="true"></div><div class="name-cell" contenteditable="true"></div></div>
           </div>
           
-          <div class="footer-note" contenteditable="true">*Sábado à tarde</div>
         </div>
       </div>
 
-      <!-- Coluna da Direita (Vermelha/Rosa) -->
+      <!-- Coluna da Direita (Vermelha/Rosa - Limpeza) -->
       <div class="column-half col-limpeza">
         <div class="card card-red">
           <div class="card-title" contenteditable="true">Limpeza Salão do Reino</div>
           
           <div class="list-container">
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">04-10 de Maio</div><div class="name-cell" contenteditable="true">Ailton Sampaio</div></div>
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">11-17 de Maio</div><div class="name-cell" contenteditable="true">Wagner Cartura</div></div>
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">18-24 de Maio</div><div class="name-cell" contenteditable="true">Bruno Arita</div></div>
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">25-31 de Maio</div><div class="name-cell" contenteditable="true">Fernando Arrais</div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">13 - 19 de Jul</div><div class="name-cell" contenteditable="true">Ailton Sampaio</div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">20 - 26 de Jul</div><div class="name-cell" contenteditable="true">Wagner Cartura</div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">27 Jul - 02 Ago</div><div class="name-cell" contenteditable="true">Bruno Arita</div></div>
             
-            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">01-07 de Junho</div><div class="name-cell" contenteditable="true">Bruno Leonardo</div></div>
-            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">08-14 de Junho</div><div class="name-cell" contenteditable="true">Ailton Sampaio</div></div>
-            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">15-21 de Junho</div><div class="name-cell" contenteditable="true">Wagner Cartura</div></div>
-            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">22-28 de Junho</div><div class="name-cell" contenteditable="true">Bruno Arita</div></div>
+            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">03 - 09 de Ago</div><div class="name-cell" contenteditable="true">Fernando Arrais</div></div>
+            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">10 - 16 de Ago</div><div class="name-cell" contenteditable="true">Bruno Leonardo</div></div>
+            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">17 - 23 de Ago</div><div class="name-cell" contenteditable="true">Ailton Sampaio</div></div>
+            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">24 - 30 de Ago</div><div class="name-cell" contenteditable="true">Wagner Cartura</div></div>
+            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">31 Ago - 06 Set</div><div class="name-cell" contenteditable="true">Bruno Arita</div></div>
             
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">29 de Jun-05 de Jul</div><div class="name-cell" contenteditable="true">Fernando Arrais</div></div>
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">06-12 de Julho</div><div class="name-cell" contenteditable="true">Bruno Leonardo</div></div>
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">13-19 de Julho</div><div class="name-cell" contenteditable="true">Ailton Sampaio</div></div>
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">20-26 de Julho</div><div class="name-cell" contenteditable="true">Wagner Cartura</div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">14 - 20 de Set</div><div class="name-cell" contenteditable="true">Fernando Arrais</div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">21 - 27 de Set</div><div class="name-cell" contenteditable="true">Bruno Leonardo</div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">28 Set - 04 Out</div><div class="name-cell" contenteditable="true">Ailton Sampaio</div></div>
             
-            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">27 de Jul-02 de Ago</div><div class="name-cell" contenteditable="true">Bruno Arita</div></div>
-            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">03-09 de Agosto</div><div class="name-cell" contenteditable="true">Fernando Arrais</div></div>
-            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">10-16 de Agosto</div><div class="name-cell" contenteditable="true">Bruno Leonardo</div></div>
-            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">17-23 de Agosto</div><div class="name-cell" contenteditable="true">Ailton Sampaio</div></div>
-            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">24-30 de Agosto</div><div class="name-cell" contenteditable="true">Wagner Cartura</div></div>
-            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">31 de Ago-06 de Set</div><div class="name-cell" contenteditable="true">Bruno Arita</div></div>
+            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">05 - 11 de Out</div><div class="name-cell" contenteditable="true">Wagner Cartura</div></div>
+            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">12 - 18 de Out</div><div class="name-cell" contenteditable="true">Bruno Arita</div></div>
+            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">19 - 25 de Out</div><div class="name-cell" contenteditable="true">Fernando Arrais</div></div>
+            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">26 Out - 01 Nov</div><div class="name-cell" contenteditable="true">Bruno Leonardo</div></div>
             
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">14-20 de Setembro</div><div class="name-cell" contenteditable="true">Fernando Arrais</div></div>
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">21-27 de Setembro</div><div class="name-cell" contenteditable="true">Bruno Leonardo</div></div>
-            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">28 de Set-04 de Out</div><div class="name-cell" contenteditable="true">Ailton Sampaio</div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">02 - 08 de Nov</div><div class="name-cell" contenteditable="true">Ailton Sampaio</div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">09 - 15 de Nov</div><div class="name-cell" contenteditable="true">Wagner Cartura</div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">16 - 22 de Nov</div><div class="name-cell" contenteditable="true">Bruno Arita</div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">23 - 29 de Nov</div><div class="name-cell" contenteditable="true">Fernando Arrais</div></div>
+            <div class="list-row"><div class="date-cell txt-black" contenteditable="true">30 Nov - 06 Dez</div><div class="name-cell" contenteditable="true">Bruno Leonardo</div></div>
+            
+            <div class="list-row"><div class="date-cell txt-red" contenteditable="true">07 - 13 de Dez</div><div class="name-cell" contenteditable="true">Ailton Sampaio</div></div>
           </div>
         </div>
       </div>
